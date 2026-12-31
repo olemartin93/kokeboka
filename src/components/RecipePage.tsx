@@ -1,12 +1,21 @@
 import { formatQuantity, quantityOf } from '../lib/quantity'
-import type { Recipe } from '../lib/schema'
+import type { Recipe, RecipeImage } from '../lib/schema'
+import { useGallery } from '../lib/useGallery'
 import { imageUrl } from '../lib/recipes'
 import { useSavedYield } from '../lib/useSavedYield'
+import { Gallery } from './Gallery'
 import { Scaler } from './Scaler'
 
 export function RecipePage({ recipe }: { recipe: Recipe }) {
   const [amount, setAmount] = useSavedYield(recipe.id, recipe.yield.amount)
   const factor = amount / recipe.yield.amount
+
+  const gallery = useGallery()
+  const images = [
+    ...(recipe.image ? [recipe.image] : []),
+    ...recipe.sections.flatMap((s) => s.steps.flatMap((step) => step.images ?? [])),
+  ]
+  const openImage = (image: RecipeImage): void => gallery.open(images.indexOf(image))
 
   return (
     <div className="mx-auto max-w-5xl px-5 pt-[env(safe-area-inset-top)] pb-[calc(3rem+env(safe-area-inset-bottom))]">
@@ -25,10 +34,11 @@ export function RecipePage({ recipe }: { recipe: Recipe }) {
           }
         >
           {recipe.image && (
-            <img
-              src={imageUrl(recipe.id, recipe.image.file)}
-              alt={recipe.image.alt}
-              className="-mx-5 aspect-8/7 w-[calc(100%+2.5rem)] max-w-none bg-line object-cover md:order-last md:mx-0 md:w-full md:rounded-3xl"
+            <ImageButton
+              recipeId={recipe.id}
+              image={recipe.image}
+              onOpen={openImage}
+              className="-mx-5 aspect-8/7 md:order-last md:mx-0 md:rounded-3xl"
             />
           )}
           <div>
@@ -85,11 +95,11 @@ export function RecipePage({ recipe }: { recipe: Recipe }) {
                           <div className="mt-4 grid grid-cols-2 gap-3">
                             {step.images.map((image) => (
                               <figure key={image.file}>
-                                <img
-                                  src={imageUrl(recipe.id, image.file)}
-                                  alt={image.alt}
-                                  loading="lazy"
-                                  className="aspect-square w-full rounded-2xl bg-line object-cover"
+                                <ImageButton
+                                  recipeId={recipe.id}
+                                  image={image}
+                                  onOpen={openImage}
+                                  className="aspect-square w-full rounded-2xl"
                                 />
                                 {image.caption && (
                                   <figcaption className="mt-2 text-sm text-pretty text-muted">
@@ -109,6 +119,39 @@ export function RecipePage({ recipe }: { recipe: Recipe }) {
           </div>
         </div>
       </main>
+
+      {gallery.index !== null && (
+        <Gallery
+          images={images.map((image) => ({
+            src: imageUrl(recipe.id, image.file),
+            alt: image.alt,
+            caption: image.caption,
+          }))}
+          index={gallery.index}
+          onIndex={gallery.setIndex}
+          onClose={gallery.close}
+        />
+      )}
     </div>
+  )
+}
+
+interface ImageButtonProps {
+  recipeId: string
+  image: RecipeImage
+  onOpen: (image: RecipeImage) => void
+  className: string
+}
+
+function ImageButton({ recipeId, image, onOpen, className }: ImageButtonProps) {
+  return (
+    <button
+      type="button"
+      aria-label={`Vis større: ${image.alt}`}
+      onClick={() => onOpen(image)}
+      className={`block cursor-zoom-in overflow-hidden bg-line ${className}`}
+    >
+      <img src={imageUrl(recipeId, image.file)} alt="" className="size-full object-cover" />
+    </button>
   )
 }
