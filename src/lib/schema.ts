@@ -1,0 +1,48 @@
+import * as z from 'zod/mini'
+
+export const units = ['g', 'kg', 'ml', 'dl', 'l', 'ts', 'ss', 'stk'] as const
+
+const positive = z.number().check(z.positive())
+const text = z.string().check(z.minLength(1))
+const ingredientBase = {
+  name: text,
+  /** Kort navn til kalkulatoren, f.eks. «mel». */
+  shortName: z.optional(text),
+  note: z.optional(text),
+}
+
+const ingredientSchema = z.union([
+  // Fast mengde
+  z.strictObject({ ...ingredientBase, amount: positive, unit: z.enum(units) }),
+  // Fra–til
+  z
+    .strictObject({ ...ingredientBase, min: positive, max: positive, unit: z.enum(units) })
+    .check(z.refine((i) => i.min < i.max, 'min må være mindre enn max')),
+  // Uten mengde, f.eks. «salt etter smak»
+  z.strictObject(ingredientBase),
+])
+
+export const recipeSchema = z.strictObject({
+  title: text,
+  description: text,
+  time: z.optional(text),
+  yield: z.strictObject({ amount: positive, singular: text, plural: text }),
+  ingredients: z.array(ingredientSchema).check(z.minLength(1)),
+  sections: z
+    .array(
+      z.strictObject({
+        title: text,
+        steps: z.array(z.strictObject({ title: text, text })).check(z.minLength(1)),
+      }),
+    )
+    .check(z.minLength(1)),
+})
+
+export type Unit = (typeof units)[number]
+export type Ingredient = z.infer<typeof ingredientSchema>
+export type RecipeData = z.infer<typeof recipeSchema>
+export interface Recipe extends RecipeData {
+  /** «kategori/filnavn», brukes i adressen. */
+  id: string
+  category: string
+}

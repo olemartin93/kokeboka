@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --color-cover: #12382f;
+  --color-gold: #f0bf57;
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-tomato: var(--tomato);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --page: #f4f7f3;
+    --panel: #ffffff;
+    --ink: #16241f;
+    --muted: #51625b;
+    --line: #d3ddd6;
+    --tomato: #b83220;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0e1916;
+      --panel: #172622;
+      --ink: #eaf1ed;
+      --muted: #a0b3ab;
+      --line: #2b3f38;
+      --tomato: #ff8a73;
+    }
+  }
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold;
+  }
+}
