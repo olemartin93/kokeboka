@@ -1,0 +1,37 @@
+{
+  "title": "Kaldhevet pizzadeig",
+  "description": "Smidig, smakfull bunn med god bruning. Honningen gir næring til gjæren og hjelper skorpa i ovnen.",
+  "time": "24–72 timer i kjøleskap",
+  "yield": {
+    "amount": 4,
+    "singular": "pizza",
+    "plural": "pizzaer"
+  },
+  "ingredients": [
+    { "name": "pizzamel (tipo 00) eller sterkt hvetemel", "shortName": "mel", "min": 550, "max": 600, "unit": "g" },
+    { "name": "kaldt vann", "min": 3.5, "max": 3.8, "unit": "dl" },
+    { "name": "tørrgjær", "min": 1, "max": 2, "unit": "g", "note": "til 24–48 timers kaldheving, bruk litt mer ved kortere heving" },
+    { "name": "salt", "min": 10, "max": 15, "unit": "g" },
+    { "name": "olivenolje", "amount": 1, "unit": "ss" },
+    { "name": "honning", "min": 1, "max": 3, "unit": "ts", "note": "valgfritt" }
+  ],
+  "sections": [
+    {
+      "title": "Lag deigen",
+      "steps": [
+        { "title": "Mål opp og bland tørt", "text": "Bland mel og tørrgjær i en bakebolle. Tørrgjær blandes normalt inn i melet fremfor å løses opp i væske." },
+        { "title": "Klargjør væsken", "text": "Rør honningen ut i det kalde vannet før du tilsetter olivenolje og salt. Hold gjerne saltet litt unna direkte kontakt med gjæren i starten." },
+        { "title": "Elt til smidig deig", "text": "Ha væsken i melet og elt i maskin eller for hånd i ca. 8–15 minutter, til deigen slipper bollen og kjennes elastisk. Den skal være litt klissete, ikke tørr." }
+      ]
+    },
+    {
+      "title": "Heving, utbaking og steking",
+      "steps": [
+        { "title": "Kaldhev", "text": "Dekk bollen tett med lokk eller plast og sett den i kjøleskapet i 24–72 timer." },
+        { "title": "Temperer og del i emner", "text": "Ta deigen ut 2–3 timer før steking. Del den i emner, form til baller og la dem hvile tildekket til romtemperatur." },
+        { "title": "Bak ut", "text": "Press ut fra midten og ut med fingrene, gjerne med semola eller lett meling. Unngå hard kjevling." },
+        { "title": "Stek", "text": "Forvarm ovnen på maks (minst 250–300 °C) med stekebrett, pizzastein eller stål. Stek til kantene er godt brunet." }
+      ]
+    }
+  ]
+}
