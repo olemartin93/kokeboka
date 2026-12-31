@@ -1,16 +1,17 @@
 import { formatQuantity, quantityOf } from '../lib/quantity'
 import type { Recipe, RecipeImage } from '../lib/schema'
-import { useGallery } from '../lib/useGallery'
+import { useOverlay } from '../lib/useOverlay'
 import { imageUrl } from '../lib/recipes'
 import { useSavedYield } from '../lib/useSavedYield'
 import { Gallery } from './Gallery'
+import { RecipeNutrition } from './RecipeNutrition'
 import { Scaler } from './Scaler'
 
 export function RecipePage({ recipe }: { recipe: Recipe }) {
   const [amount, setAmount] = useSavedYield(recipe.id, recipe.yield.amount)
   const factor = amount / recipe.yield.amount
 
-  const gallery = useGallery()
+  const gallery = useOverlay<number>()
   const images = [
     ...(recipe.image ? [recipe.image] : []),
     ...recipe.sections.flatMap((s) => s.steps.flatMap((step) => step.images ?? [])),
@@ -131,17 +132,21 @@ export function RecipePage({ recipe }: { recipe: Recipe }) {
             )}
           </div>
         </div>
+
+        <div className="mt-12">
+          <RecipeNutrition recipe={recipe} amount={amount} />
+        </div>
       </main>
 
-      {gallery.index !== null && (
+      {gallery.value !== null && (
         <Gallery
           images={images.map((image) => ({
             src: imageUrl(recipe.id, image.file),
             alt: image.alt,
             caption: image.caption,
           }))}
-          index={gallery.index}
-          onIndex={gallery.setIndex}
+          index={gallery.value}
+          onIndex={gallery.setValue}
           onClose={gallery.close}
         />
       )}

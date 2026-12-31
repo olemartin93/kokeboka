@@ -3,6 +3,7 @@
   "description": "Rask og kremet saus med fløte og soyasaus. Passer særlig godt til biff.",
   "time": "30 minutter",
   "tags": ["Tilbehør", "Rask"],
+  "nutritionNote": "Regnet med kremfløte (37 % fett). Med matfløte blir det omtrent halvparten så mye fett.",
   "source": {
     "name": "Godt.no",
     "url": "https://www.godt.no/oppskrifter/tilbehoer/saus/2896/peppersaus"
@@ -13,12 +14,12 @@
     "plural": "porsjoner"
   },
   "ingredients": [
-    { "name": "fløte", "amount": 3, "unit": "dl" },
-    { "name": "kvernet pepper", "amount": 0.5, "unit": "ss", "note": "pluss litt ekstra til å smake til med" },
-    { "name": "soyasaus", "amount": 2, "unit": "ss" },
-    { "name": "maisenna", "amount": 2, "unit": "ts" },
-    { "name": "kaldt vann", "amount": 0.5, "unit": "dl" },
-    { "name": "salt", "amount": 1, "unit": "ts" },
+    { "name": "fløte", "amount": 3, "unit": "dl", "food": "01.015" },
+    { "name": "kvernet pepper", "amount": 0.5, "unit": "ss", "food": "12.111", "note": "pluss litt ekstra til å smake til med" },
+    { "name": "soyasaus", "amount": 2, "unit": "ss", "food": "10.126", "gramsPerUnit": 17 },
+    { "name": "maisenna", "amount": 2, "unit": "ts", "food": "05.015" },
+    { "name": "kaldt vann", "amount": 0.5, "unit": "dl", "food": "13.033" },
+    { "name": "salt", "amount": 1, "unit": "ts", "food": "12.022", "gramsPerUnit": 6 },
     { "name": "sukkerkulør", "note": "valgfritt, for mørkere farge" }
   ],
   "sections": [

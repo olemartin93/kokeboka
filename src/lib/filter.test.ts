@@ -3,7 +3,13 @@ import { filterRecipes, noFilters, type Filters } from './filter'
 import { imageUrl, recipes } from './recipes'
 import type { Recipe } from './schema'
 
-function recipe(id: string, category: string, title: string, tags: string[], ingredient: string): Recipe {
+function recipe(
+  id: string,
+  category: string,
+  title: string,
+  tags: string[],
+  ingredient: string,
+): Recipe {
   return {
     id,
     category,
