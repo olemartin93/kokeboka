@@ -1,13 +1,24 @@
 import { recipeSchema, type Recipe } from './schema'
 
-const files = import.meta.glob<unknown>('/oppskrifter/*/*.json', {
+const files = import.meta.glob<unknown>('/oppskrifter/*/*/oppskrift.json', {
   eager: true,
   import: 'default',
 })
+const images = import.meta.glob<string>('/oppskrifter/*/*/*.{webp,jpg,jpeg,png}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+
+export function imageUrl(recipeId: string, file: string): string {
+  const url = images[`/oppskrifter/${recipeId}/${file}`]
+  if (!url) throw new Error(`Fant ikke bildet ${file} i oppskrifter/${recipeId}`)
+  return url
+}
 
 export const recipes: Recipe[] = Object.entries(files)
   .map(([path, data]) => {
-    const id = path.replace('/oppskrifter/', '').replace('.json', '')
+    const id = path.replace('/oppskrifter/', '').replace('/oppskrift.json', '')
     const folder = id.split('/')[0] ?? ''
     const result = recipeSchema.safeParse(data)
     if (!result.success) {

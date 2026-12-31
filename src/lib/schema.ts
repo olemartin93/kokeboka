@@ -4,6 +4,12 @@ export const units = ['g', 'kg', 'ml', 'dl', 'l', 'ts', 'ss', 'stk'] as const
 
 const positive = z.number().check(z.positive())
 const text = z.string().check(z.minLength(1))
+const imageSchema = z.strictObject({
+  /** Filnavn i samme mappe som oppskriften. */
+  file: text,
+  alt: text,
+  caption: z.optional(text),
+})
 const ingredientBase = {
   name: text,
   /** Kort navn til kalkulatoren, f.eks. «mel». */
@@ -26,13 +32,20 @@ export const recipeSchema = z.strictObject({
   title: text,
   description: text,
   time: z.optional(text),
+  /** Brukes til filtrering på forsiden. */
+  tags: z.optional(z.array(text)),
+  image: z.optional(imageSchema),
   yield: z.strictObject({ amount: positive, singular: text, plural: text }),
   ingredients: z.array(ingredientSchema).check(z.minLength(1)),
   sections: z
     .array(
       z.strictObject({
         title: text,
-        steps: z.array(z.strictObject({ title: text, text })).check(z.minLength(1)),
+        steps: z
+          .array(
+            z.strictObject({ title: text, text, images: z.optional(z.array(imageSchema)) }),
+          )
+          .check(z.minLength(1)),
       }),
     )
     .check(z.minLength(1)),
@@ -40,9 +53,10 @@ export const recipeSchema = z.strictObject({
 
 export type Unit = (typeof units)[number]
 export type Ingredient = z.infer<typeof ingredientSchema>
+export type RecipeImage = z.infer<typeof imageSchema>
 export type RecipeData = z.infer<typeof recipeSchema>
 export interface Recipe extends RecipeData {
-  /** «kategori/filnavn», brukes i adressen. */
+  /** «kategori/mappenavn», brukes i adressen. */
   id: string
   category: string
 }

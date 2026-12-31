@@ -6,8 +6,8 @@ Mengdene kan justeres etter antall, eller regnes ut fra hvor mye du har av én i
 
 ## Legge til en oppskrift
 
-Lag en JSON-fil i `oppskrifter/<kategori>/<navn>.json`. Mappenavnet blir kategorien i appen.
-Bruk [`pizzadeig.json`](oppskrifter/bakst/pizzadeig.json) som mal.
+Lag mappen `oppskrifter/<kategori>/<navn>/` med filen `oppskrift.json`. Kategorimappen blir kategorien i appen.
+Bruk [pizzadeigen](oppskrifter/bakst/pizzadeig/oppskrift.json) som mal.
 
 En ingrediens kan ha:
 
@@ -16,7 +16,13 @@ En ingrediens kan ha:
 - ingen mengde: `{ "name": "pepper", "note": "etter smak" }`
 
 Enheter: `g`, `kg`, `ml`, `dl`, `l`, `ts`, `ss`, `stk`. `yield.amount` er antallet mengdene gjelder for.
-`npm test` sier fra hvis en fil har feil format.
+`tags` er stikkord man kan filtrere på.
+
+Bilder legges i samme mappe. `image` er toppbildet, og hvert steg kan ha `images`:
+`{ "file": "bilde.webp", "alt": "Hva bildet viser", "caption": "Valgfri bildetekst" }`.
+Skaler dem til ca. 1400 px og fjern metadata først, siden repoet er offentlig og bildene lagres på telefonen.
+
+`npm test` sier fra hvis en fil har feil format eller et bilde mangler.
 
 ## Utvikling
 
