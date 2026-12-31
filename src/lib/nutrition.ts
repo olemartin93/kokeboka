@@ -144,6 +144,7 @@ export function gramsPerUnit(unit: Unit, food: Food): number | null {
   if (unit === 'kg') return 1000
 
   const portion = (name: string) => food.portions.find((p) => p.name === name)?.grams
+  if (unit === 'knivsodd') return null
   if (unit === 'stk') return portion('stk') ?? portion('stk (middels)') ?? null
 
   const dl = portion('desiliter')
