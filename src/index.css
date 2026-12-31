@@ -40,3 +40,7 @@
     @apply outline-2 outline-offset-2 outline-gold;
   }
 }
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+}

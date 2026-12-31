@@ -2,6 +2,11 @@
   "title": "Kaldhevet pizzadeig",
   "description": "Smidig, smakfull bunn med god bruning. Honningen gir næring til gjæren og hjelper skorpa i ovnen.",
   "time": "24–72 timer i kjøleskap",
+  "tags": ["Pizza", "Gjærbakst", "Italiensk"],
+  "image": {
+    "file": "ferdig-pizza.webp",
+    "alt": "Ferdigstekt pizza med pepperoni, mozzarella og ananas på en rund trefjøl"
+  },
   "yield": {
     "amount": 4,
     "singular": "pizza",
@@ -30,7 +35,11 @@
         { "title": "Kaldhev", "text": "Dekk bollen tett med lokk eller plast og sett den i kjøleskapet i 24–72 timer." },
         { "title": "Temperer og del i emner", "text": "Ta deigen ut 2–3 timer før steking. Del den i emner, form til baller og la dem hvile tildekket til romtemperatur." },
         { "title": "Bak ut", "text": "Press ut fra midten og ut med fingrene, gjerne med semola eller lett meling. Unngå hard kjevling." },
-        { "title": "Stek", "text": "Forvarm ovnen på maks (minst 250–300 °C) med stekebrett, pizzastein eller stål. Stek til kantene er godt brunet." }
+        { "title": "Stek", "text": "Forvarm ovnen på maks (minst 250–300 °C) med stekebrett, pizzastein eller stål. Stek til kantene er godt brunet.",
+          "images": [
+            { "file": "pizza-fra-siden.webp", "alt": "Pizzaen sett fra siden, med luftig og gyllen kant", "caption": "Luftig kant og smeltet ost" },
+            { "file": "stekt-bunn.webp", "alt": "Undersiden av et pizzastykke med mørke stekeflekker", "caption": "Slik ser bunnen ut under" }
+          ] }
       ]
     }
   ]
