@@ -1,0 +1,42 @@
+{
+  "title": "Horn med ost og skinke",
+  "description": "Myke gjærhorn med ost og skinke, toppet med valmuefrø. Fra den gamle håndskrevne kokeboka.",
+  "time": "45 minutter heving, 10–15 minutter i ovnen",
+  "tags": ["Gjærbakst", "Matpakke"],
+  "nutritionNote": "Gjelder bare deigen. Ost, skinke, egg og valmuefrø kommer i tillegg.",
+  "yield": {
+    "amount": 8,
+    "singular": "horn",
+    "plural": "horn"
+  },
+  "ingredients": [
+    { "name": "fersk gjær", "amount": 50, "unit": "g", "food": "12.007" },
+    { "name": "margarin", "amount": 100, "unit": "g", "food": "08.238", "note": "smeltes" },
+    { "name": "lettmelk", "amount": 4, "unit": "dl", "food": "01.292" },
+    { "name": "sukker", "amount": 30, "unit": "g", "food": "09.002" },
+    { "name": "hvetemel", "amount": 600, "unit": "g", "food": "05.010" },
+    { "name": "salt", "amount": 0.5, "unit": "ts", "food": "12.022", "gramsPerUnit": 6 },
+    { "name": "ost og skinke", "note": "til fyll, så mye du liker" },
+    { "name": "egg", "note": "til pensling" },
+    { "name": "lunkent vann", "amount": 2, "unit": "ss", "food": "13.033", "note": "til pensling, sammen med egget" },
+    { "name": "valmuefrø", "note": "til pynt" }
+  ],
+  "sections": [
+    {
+      "title": "Lag deigen",
+      "steps": [
+        { "title": "Bland væsken", "text": "Smelt margarinen, ha i melken og la blandingen bli fingervarm. Rør ut gjæren i den." },
+        { "title": "Elt", "text": "Ha i sukker, salt og hvetemel, og elt til en smidig deig." },
+        { "title": "Hev", "text": "La deigen heve i ca. 45 minutter." }
+      ]
+    },
+    {
+      "title": "Form og stek",
+      "steps": [
+        { "title": "Kjevle og fyll", "text": "Kjevle ut deigen og del den i trekanter. Legg på ost og skinke, og rull sammen til horn." },
+        { "title": "Etterhev og pensle", "text": "La hornene heve litt før steking. Pensle dem med egg pisket sammen med det lunkne vannet, og strø over valmuefrø." },
+        { "title": "Stek", "text": "Stek hornene på 180 °C i 10–15 minutter." }
+      ]
+    }
+  ]
+}
