@@ -1,6 +1,6 @@
 import * as z from 'zod/mini'
 
-export const units = ['g', 'kg', 'ml', 'dl', 'l', 'ts', 'ss', 'stk'] as const
+export const units = ['g', 'kg', 'ml', 'dl', 'l', 'ts', 'ss', 'stk', 'knivsodd'] as const
 
 const positive = z.number().check(z.positive())
 const text = z.string().check(z.minLength(1))

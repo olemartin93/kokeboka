@@ -15,7 +15,7 @@ En ingrediens kan ha:
 - fra–til: `{ "name": "salt", "min": 10, "max": 15, "unit": "g", "food": "12.022" }`
 - ingen mengde: `{ "name": "pepper", "note": "etter smak" }`
 
-Enheter: `g`, `kg`, `ml`, `dl`, `l`, `ts`, `ss`, `stk`. `yield.amount` er antallet mengdene gjelder for.
+Enheter: `g`, `kg`, `ml`, `dl`, `l`, `ts`, `ss`, `stk`, `knivsodd`. `yield.amount` er antallet mengdene gjelder for.
 `tags` er stikkord man kan filtrere på. `source` er en valgfri kilde: `{ "name": "Godt.no", "url": "https://…" }`.
 
 Bilder legges i samme mappe. `image` er toppbildet, og hvert steg kan ha `images`:
@@ -26,7 +26,7 @@ Skaler dem til ca. 2000 px og fjern metadata først, siden repoet er offentlig o
 
 Alle ingredienser med mengde må ha `food`, som er ID-en i `src/data/matvarer.json`. Da får oppskriften
 næringsinnhold automatisk. Vekten av `dl`, `ss`, `ts` og `stk` hentes fra Matvaretabellen, og kan
-overstyres med `gramsPerUnit`. `nutritionNote` er et valgfritt forbehold.
+overstyres med `gramsPerUnit`. `knivsodd` må alltid ha `gramsPerUnit`. `nutritionNote` er et valgfritt forbehold.
 
 Dataene er fra [Matvaretabellen 2026](https://www.matvaretabellen.no), Mattilsynet, lisensiert under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.no). Et utvalg av næringsstoffene er brukt.

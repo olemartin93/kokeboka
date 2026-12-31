@@ -1,0 +1,42 @@
+{
+  "title": "Boller (Solhøy)",
+  "description": "Hjemmebakte boller med kardemomme, rosiner og sukat, fra den gamle håndskrevne kokeboka.",
+  "time": "10 minutter i ovnen, pluss heving",
+  "tags": ["Gjærbakst", "Søtt"],
+  "nutritionNote": "Regnet med helmelk og 16 boller. Rosiner og sukat kommer i tillegg.",
+  "yield": {
+    "amount": 16,
+    "singular": "bolle",
+    "plural": "boller"
+  },
+  "ingredients": [
+    { "name": "lunken melk", "amount": 3.5, "unit": "dl", "food": "01.236" },
+    { "name": "fersk gjær", "amount": 50, "unit": "g", "food": "12.007" },
+    { "name": "smør", "amount": 70, "unit": "g", "food": "08.005", "note": "smeltet" },
+    { "name": "egg", "amount": 1, "unit": "stk", "food": "02.001", "note": "sammenpisket" },
+    { "name": "sukker", "amount": 80, "unit": "g", "food": "09.002" },
+    { "name": "kardemomme", "amount": 0.5, "unit": "ts", "food": "06.157" },
+    { "name": "salt", "amount": 1, "unit": "knivsodd", "food": "12.022", "gramsPerUnit": 0.5 },
+    { "name": "hvetemel", "amount": 450, "unit": "g", "food": "05.010" },
+    { "name": "rosiner og sukat", "note": "så mye du liker" }
+  ],
+  "sections": [
+    {
+      "title": "Lag deigen",
+      "steps": [
+        { "title": "Rør ut gjæren", "text": "Rør ut gjæren i den lunkne melken. Tilsett det smeltede smøret og det sammenpiskede egget." },
+        { "title": "Ha i smak", "text": "Ha i sukker, kardemomme og salt, og bland godt." },
+        { "title": "Sikt i melet", "text": "Sikt i melet litt av gangen, til deigen blir glatt." },
+        { "title": "Hev", "text": "Sett deigen til heving på et lunt sted til den er dobbelt så stor." }
+      ]
+    },
+    {
+      "title": "Form og stek",
+      "steps": [
+        { "title": "Elt og form", "text": "Elt inn rosiner og sukat, og form deigen til boller." },
+        { "title": "Etterhev og pensle", "text": "Sett bollene på smurt plate og la dem heve i 10 minutter. Pensle dem." },
+        { "title": "Stek", "text": "Stek bollene i ovnen på 200–225 °C i 10 minutter." }
+      ]
+    }
+  ]
+}

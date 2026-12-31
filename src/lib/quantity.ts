@@ -100,7 +100,8 @@ function formatAmount(amount: number, unit: Unit): Formatted {
     case 'ss':
       return formatSpoons(amount * 3)
     case 'stk':
-      return { value: formatQuarters(Math.max(amount, 0.25)), unit: 'stk' }
+    case 'knivsodd':
+      return { value: formatQuarters(Math.max(amount, 0.25)), unit }
   }
 }
 

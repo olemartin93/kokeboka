@@ -24,6 +24,7 @@ describe('formatQuantity', () => {
     ['mange ss', oil, 5, '5 ss'],
     ['veldig lite', oil, 0.01, 'en klype'],
     ['like etter avrunding', { min: 100, max: 100.2, unit: 'g' }, 1, '100 g'],
+    ['knivsodd', { min: 1, max: 1, unit: 'knivsodd' }, 2, '2 knivsodd'],
     ['stykk', { min: 1, max: 1, unit: 'stk' }, 1.5, '1½ stk'],
     ['ml til dl', { min: 50, max: 50, unit: 'ml' }, 4, '2 dl'],
   ])('%s', (_name, quantity, factor, expected) => {
