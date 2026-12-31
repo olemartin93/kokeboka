@@ -35,6 +35,7 @@ export const recipeSchema = z.strictObject({
   /** Brukes til filtrering på forsiden. */
   tags: z.optional(z.array(text)),
   image: z.optional(imageSchema),
+  source: z.optional(z.strictObject({ name: text, url: z.url({ protocol: /^https$/ }) })),
   yield: z.strictObject({ amount: positive, singular: text, plural: text }),
   ingredients: z.array(ingredientSchema).check(z.minLength(1)),
   sections: z

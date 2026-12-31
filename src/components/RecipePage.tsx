@@ -116,6 +116,19 @@ export function RecipePage({ recipe }: { recipe: Recipe }) {
                 </ol>
               </section>
             ))}
+            {recipe.source && (
+              <p className="text-muted">
+                Kilde:{' '}
+                <a
+                  href={recipe.source.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center font-medium text-tomato underline underline-offset-4"
+                >
+                  {recipe.source.name}
+                </a>
+              </p>
+            )}
           </div>
         </div>
       </main>
