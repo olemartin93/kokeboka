@@ -54,7 +54,8 @@ interface Formatted {
 
 function formatSpoons(teaspoons: number): Formatted {
   // Fra 4 ss og opp er halve spiseskjeer nøyaktig nok.
-  if (teaspoons >= 12) return { value: formatQuarters(Math.round((teaspoons / 3) * 2) / 2), unit: 'ss' }
+  if (teaspoons >= 12)
+    return { value: formatQuarters(Math.round((teaspoons / 3) * 2) / 2), unit: 'ss' }
 
   const rounded = Math.round(teaspoons * 4) / 4
   if (rounded === 0) return { value: 'en', unit: 'klype' }
@@ -87,7 +88,9 @@ function formatAmount(amount: number, unit: Unit): Formatted {
     case 'kg':
       return formatGrams(amount * 1000)
     case 'ml':
-      return amount < 100 ? { value: formatMetric(amount), unit: 'ml' } : formatDecilitres(amount / 100)
+      return amount < 100
+        ? { value: formatMetric(amount), unit: 'ml' }
+        : formatDecilitres(amount / 100)
     case 'dl':
       return formatDecilitres(amount)
     case 'l':

@@ -17,12 +17,21 @@ const ingredientBase = {
   note: z.optional(text),
 }
 
+const measured = {
+  ...ingredientBase,
+  unit: z.enum(units),
+  /** ID i Matvaretabellen, brukes til næringsinnhold. */
+  food: text,
+  /** Trengs bare når Matvaretabellen mangler enheten eller har en unøyaktig vekt. */
+  gramsPerUnit: z.optional(positive),
+}
+
 const ingredientSchema = z.union([
   // Fast mengde
-  z.strictObject({ ...ingredientBase, amount: positive, unit: z.enum(units) }),
+  z.strictObject({ ...measured, amount: positive }),
   // Fra–til
   z
-    .strictObject({ ...ingredientBase, min: positive, max: positive, unit: z.enum(units) })
+    .strictObject({ ...measured, min: positive, max: positive })
     .check(z.refine((i) => i.min < i.max, 'min må være mindre enn max')),
   // Uten mengde, f.eks. «salt etter smak»
   z.strictObject(ingredientBase),
@@ -35,6 +44,8 @@ export const recipeSchema = z.strictObject({
   /** Brukes til filtrering på forsiden. */
   tags: z.optional(z.array(text)),
   image: z.optional(imageSchema),
+  /** Forbehold som vises ved næringsinnholdet. */
+  nutritionNote: z.optional(text),
   source: z.optional(z.strictObject({ name: text, url: z.url({ protocol: /^https$/ }) })),
   yield: z.strictObject({ amount: positive, singular: text, plural: text }),
   ingredients: z.array(ingredientSchema).check(z.minLength(1)),
@@ -43,9 +54,7 @@ export const recipeSchema = z.strictObject({
       z.strictObject({
         title: text,
         steps: z
-          .array(
-            z.strictObject({ title: text, text, images: z.optional(z.array(imageSchema)) }),
-          )
+          .array(z.strictObject({ title: text, text, images: z.optional(z.array(imageSchema)) }))
           .check(z.minLength(1)),
       }),
     )

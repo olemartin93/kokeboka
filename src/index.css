@@ -11,6 +11,12 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-tomato: var(--tomato);
+  /* Grafer: kontrollert for fargeblindhet mot begge bakgrunnene. */
+  --color-bar: var(--bar);
+  --color-viz-1: var(--viz-1);
+  --color-viz-2: var(--viz-2);
+  --color-viz-3: var(--viz-3);
+  --color-viz-4: var(--viz-4);
 }
 
 @layer base {
@@ -22,6 +28,11 @@
     --muted: #51625b;
     --line: #d3ddd6;
     --tomato: #b83220;
+    --bar: #1f7d66;
+    --viz-1: #257de0;
+    --viz-2: #f47230;
+    --viz-3: #00b894;
+    --viz-4: #f2a600;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -31,6 +42,11 @@
       --muted: #a0b3ab;
       --line: #2b3f38;
       --tomato: #ff8a73;
+      --bar: #35b294;
+      --viz-1: #338ced;
+      --viz-2: #e76624;
+      --viz-3: #00a888;
+      --viz-4: #d28e05;
     }
   }
   body {

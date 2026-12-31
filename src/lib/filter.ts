@@ -9,7 +9,7 @@ export interface Filters {
 export const noFilters: Filters = { query: '', category: null, tags: [] }
 
 /** Små bokstaver uten aksenter, så «creme» finner «Crème». */
-function normalize(value: string): string {
+export function normalize(value: string): string {
   return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 }
 

@@ -37,7 +37,7 @@ export function Home({ recipes, filters, onFilter, onOpen }: Props) {
             <img
               src={`${import.meta.env.BASE_URL}favicon.svg`}
               alt=""
-              className="size-20 shrink-0 sm:size-28"
+              className="size-20 shrink-0 sm:size-28 lg:hidden"
             />
             <h1 className="font-display text-5xl font-extrabold tracking-tight sm:text-7xl">
               Kokeboka
