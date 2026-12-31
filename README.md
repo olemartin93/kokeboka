@@ -20,7 +20,7 @@ Enheter: `g`, `kg`, `ml`, `dl`, `l`, `ts`, `ss`, `stk`. `yield.amount` er antall
 
 Bilder legges i samme mappe. `image` er toppbildet, og hvert steg kan ha `images`:
 `{ "file": "bilde.webp", "alt": "Hva bildet viser", "caption": "Valgfri bildetekst" }`.
-Skaler dem til ca. 1400 px og fjern metadata først, siden repoet er offentlig og bildene lagres på telefonen.
+Skaler dem til ca. 2000 px og fjern metadata først, siden repoet er offentlig og bildene lagres på telefonen.
 
 `npm test` sier fra hvis en fil har feil format eller et bilde mangler.
 
