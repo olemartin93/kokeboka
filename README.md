@@ -16,7 +16,7 @@ En ingrediens kan ha:
 - ingen mengde: `{ "name": "pepper", "note": "etter smak" }`
 
 Enheter: `g`, `kg`, `ml`, `dl`, `l`, `ts`, `ss`, `stk`. `yield.amount` er antallet mengdene gjelder for.
-`tags` er stikkord man kan filtrere på.
+`tags` er stikkord man kan filtrere på. `source` er en valgfri kilde: `{ "name": "Godt.no", "url": "https://…" }`.
 
 Bilder legges i samme mappe. `image` er toppbildet, og hvert steg kan ha `images`:
 `{ "file": "bilde.webp", "alt": "Hva bildet viser", "caption": "Valgfri bildetekst" }`.
